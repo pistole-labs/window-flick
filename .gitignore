@@ -1,0 +1,13 @@
+.DS_Store
+._*
+/build/
+/releases/
+*.app/
+*.zip
+*.p12
+*.p8
+*.key
+*.pem
+.env
+.env.*
+__pycache__/
