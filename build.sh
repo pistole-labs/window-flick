@@ -2,7 +2,7 @@
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
 if [[ "$(uname -s)" != "Darwin" ]]; then
-    echo "Screen Shooter must be built on a Mac (macOS 13 or newer)."
+    echo "Window Flick must be built on a Mac (macOS 13 or newer)."
     exit 1
 fi
 if ! /usr/bin/xcrun --find swiftc >/dev/null 2>&1; then
@@ -14,7 +14,7 @@ fi
 mkdir -p build/module-cache
 export CLANG_MODULE_CACHE_PATH="$PWD/build/module-cache"
 export SWIFT_MODULECACHE_PATH="$PWD/build/module-cache"
-signing_identity="${SCREEN_SHOOTER_SIGNING_IDENTITY:--}"
+signing_identity="${WINDOW_FLICK_SIGNING_IDENTITY:-${SCREEN_SHOOTER_SIGNING_IDENTITY:--}}"
 if [[ "$signing_identity" != "-" && "$signing_identity" != "Developer ID Application:"* ]]; then
     echo "Use a Developer ID Application identity, or leave the identity unset for a local development build."
     exit 1
@@ -27,15 +27,15 @@ echo "Checking placements, cycling, and shortcut settings…"
 tail -n 1 build/test-results.txt
 build_root="$(mktemp -d "$PWD/build/.compile.XXXXXX")"
 trap 'rm -rf -- "$build_root"' EXIT
-app_path="$build_root/Screen Shooter.app"
+app_path="$build_root/Window Flick.app"
 mkdir -p "$app_path/Contents/MacOS" "$app_path/Contents/Resources"
 cp Info.plist "$app_path/Contents/Info.plist"
-cp Resources/ScreenShooter.icns "$app_path/Contents/Resources/ScreenShooter.icns"
+cp Resources/WindowFlick.icns "$app_path/Contents/Resources/WindowFlick.icns"
 echo "Compiling for Apple silicon…"
-"$swift_path" -swift-version 5 -O -sdk "$sdk_path" -target arm64-apple-macosx13.0 Sources/*.swift -o build/ScreenShooter-arm64 -framework AppKit -framework Carbon -framework ApplicationServices -framework ServiceManagement
+"$swift_path" -swift-version 5 -O -sdk "$sdk_path" -target arm64-apple-macosx13.0 Sources/*.swift -o build/WindowFlick-arm64 -framework AppKit -framework Carbon -framework ApplicationServices -framework ServiceManagement
 echo "Compiling for Intel…"
-"$swift_path" -swift-version 5 -O -sdk "$sdk_path" -target x86_64-apple-macosx13.0 Sources/*.swift -o build/ScreenShooter-x86_64 -framework AppKit -framework Carbon -framework ApplicationServices -framework ServiceManagement
-/usr/bin/lipo -create build/ScreenShooter-arm64 build/ScreenShooter-x86_64 -output "$app_path/Contents/MacOS/ScreenShooter"
+"$swift_path" -swift-version 5 -O -sdk "$sdk_path" -target x86_64-apple-macosx13.0 Sources/*.swift -o build/WindowFlick-x86_64 -framework AppKit -framework Carbon -framework ApplicationServices -framework ServiceManagement
+/usr/bin/lipo -create build/WindowFlick-arm64 build/WindowFlick-x86_64 -output "$app_path/Contents/MacOS/WindowFlick"
 /usr/bin/plutil -lint "$app_path/Contents/Info.plist"
 # No Hardened Runtime exceptions: no JIT, unsigned executable memory, debugger
 # entitlement, or disabled library validation. Local builds are explicitly ad hoc.
@@ -46,9 +46,9 @@ else
 fi
 python3 scripts/verify-security.py "$app_path"
 /usr/bin/codesign --verify --strict "$app_path"
-if [[ -e "build/Screen Shooter.app" || -L "build/Screen Shooter.app" ]]; then
-    if [[ -L "build/Screen Shooter.app" ]]; then echo "Refusing to replace a symbolic link at build/Screen Shooter.app"; exit 1; fi
-    rm -rf -- "build/Screen Shooter.app"
+if [[ -e "build/Window Flick.app" || -L "build/Window Flick.app" ]]; then
+    if [[ -L "build/Window Flick.app" ]]; then echo "Refusing to replace a symbolic link at build/Window Flick.app"; exit 1; fi
+    rm -rf -- "build/Window Flick.app"
 fi
-mv "$app_path" "build/Screen Shooter.app"
-echo "Built: $PWD/build/Screen Shooter.app"
+mv "$app_path" "build/Window Flick.app"
+echo "Built: $PWD/build/Window Flick.app"

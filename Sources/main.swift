@@ -1,5 +1,36 @@
 import AppKit
 
+let windowFlickVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "2.4.0"
+
+// A window with a rising flick. Use a template so macOS can tint it in any menu bar.
+private func menuBarIcon() -> NSImage {
+    let icon = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { _ in
+        let path = NSBezierPath()
+        path.lineWidth = 1.65
+        path.lineCapStyle = .round
+        path.lineJoinStyle = .round
+        path.move(to: NSPoint(x: 8, y: 14))
+        path.line(to: NSPoint(x: 3, y: 14))
+        path.curve(to: NSPoint(x: 1, y: 12), controlPoint1: NSPoint(x: 1.9, y: 14), controlPoint2: NSPoint(x: 1, y: 13.1))
+        path.line(to: NSPoint(x: 1, y: 4))
+        path.curve(to: NSPoint(x: 3, y: 2), controlPoint1: NSPoint(x: 1, y: 2.9), controlPoint2: NSPoint(x: 1.9, y: 2))
+        path.line(to: NSPoint(x: 13, y: 2))
+        path.curve(to: NSPoint(x: 15, y: 4), controlPoint1: NSPoint(x: 14.1, y: 2), controlPoint2: NSPoint(x: 15, y: 2.9))
+        path.line(to: NSPoint(x: 15, y: 7))
+        path.move(to: NSPoint(x: 5, y: 6))
+        path.curve(to: NSPoint(x: 16.5, y: 16), controlPoint1: NSPoint(x: 10, y: 7), controlPoint2: NSPoint(x: 13, y: 10))
+        path.move(to: NSPoint(x: 11.5, y: 15))
+        path.line(to: NSPoint(x: 16.5, y: 16))
+        path.line(to: NSPoint(x: 16.5, y: 11))
+        NSColor.black.setStroke()
+        path.stroke()
+        return true
+    }
+    icon.isTemplate = true
+    icon.accessibilityDescription = "Window Flick"
+    return icon
+}
+
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var settings = ShortcutSettings.load()
     private let hotkeys = HotKeys()
@@ -21,7 +52,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         main.addItem(root)
         let appMenu = NSMenu()
         root.submenu = appMenu
-        appMenu.addItem(withTitle: "Quit Screen Shooter", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: "Quit Window Flick", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         NSApp.mainMenu = main
         rememberFrontApp()
         appObserver = NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main) { [weak self] note in
@@ -52,7 +83,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         hotkeys.fire = { [weak self] behavior in self?.perform(behavior) }
         let failures = hotkeys.install(settings)
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        statusItem.button?.image = NSImage(systemSymbolName: "rectangle.on.rectangle", accessibilityDescription: "Screen Shooter")
+        statusItem.button?.image = menuBarIcon()
+        statusItem.button?.toolTip = "Window Flick"
         rebuildMenu()
         if !failures.isEmpty {
             preferences.setStatus(failures.joined(separator: "\n"), error: true)
@@ -81,7 +113,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let preferences = menu.addItem(withTitle: "Settings…", action: #selector(showPreferences), keyEquivalent: "")
         preferences.target = self
         menu.addItem(.separator())
-        menu.addItem(withTitle: "Quit Screen Shooter", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "")
+        menu.addItem(withTitle: "Quit Window Flick", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "")
         statusItem.menu = menu
     }
     @objc private func menuBehavior(_ sender: NSMenuItem) {
@@ -130,7 +162,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let target = try engine.capture(lastApp)
             busy = true
             activeTargetPID = target.app.processIdentifier
-            statusItem.button?.toolTip = "Screen Shooter: moving window…"
+            statusItem.button?.toolTip = "Window Flick: moving window…"
             preferences.window?.orderOut(nil)
             if !target.app.isActive && !target.app.activate(options: []) {
                 throw WindowFailure.message("Could not activate the target app. Click its window and press your shortcut.")
@@ -143,7 +175,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         busy = false
         let details = error.localizedDescription
         preferences.setStatus(String(details.split(separator: "\n").first ?? "Placement failed."), error: true, details: details)
-        statusItem.button?.toolTip = "Screen Shooter: placement failed. Open Settings for details."
+        statusItem.button?.toolTip = "Window Flick: placement failed. Open Settings for details."
         showPreferences()
     }
     private func waitForTarget(_ target: WindowTarget, behavior: Behavior, ticket: Int, attempt: Int) {

@@ -43,7 +43,7 @@ final class WindowEngine {
         return CGRect(origin: point, size: size)
     }
     func capture(_ app: NSRunningApplication?) throws -> WindowTarget {
-        guard AXIsProcessTrusted() else { throw WindowFailure.message("Enable Screen Shooter in System Settings → Privacy & Security → Accessibility, then try again.") }
+        guard AXIsProcessTrusted() else { throw WindowFailure.message("Enable Window Flick in System Settings → Privacy & Security → Accessibility, then try again.") }
         guard let app = app, !app.isTerminated, app.processIdentifier != ProcessInfo.processInfo.processIdentifier else {
             throw WindowFailure.message("Click a window in another app first, then press a shortcut.")
         }
@@ -115,7 +115,7 @@ final class WindowEngine {
     func details(app: String, action: String, before: CGRect, requested: CGRect, actual: CGRect?, screens: [CGRect]) -> String {
         func rect(_ r: CGRect) -> String { String(format: "x=%.0f y=%.0f w=%.0f h=%.0f", Double(r.minX), Double(r.minY), Double(r.width), Double(r.height)) }
         let displayText = screens.enumerated().map { "Display \($0.offset + 1): \(rect($0.element))" }.joined(separator: "\n")
-        return "Screen Shooter 2.3.1\nmacOS: \(ProcessInfo.processInfo.operatingSystemVersionString)\nApp: \(app)\nAction: \(action)\nBefore: \(rect(before))\nRequested: \(rect(requested))\nActual: \(actual.map(rect) ?? "unavailable")\n\(displayText)"
+        return "Window Flick \(windowFlickVersion)\nmacOS: \(ProcessInfo.processInfo.operatingSystemVersionString)\nApp: \(app)\nAction: \(action)\nBefore: \(rect(before))\nRequested: \(rect(requested))\nActual: \(actual.map(rect) ?? "unavailable")\n\(displayText)"
     }
     func isFocused(_ element: AXUIElement, app: NSRunningApplication) -> Bool {
         guard let current = try? capture(app) else { return false }

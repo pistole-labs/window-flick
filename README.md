@@ -1,24 +1,39 @@
-# Screen Shooter
+<p align="center">
+  <img src="Resources/WindowFlick.png" width="144" height="144" alt="Window Flick app icon">
+</p>
 
-Move a window to another display, maximize it, or snap it to half the screen with five customizable keyboard shortcuts. Screen Shooter runs in the Mac menu bar.
+<h1 align="center">Window Flick</h1>
 
-**Version 2.3.1** · macOS 13 Ventura or later · Apple silicon and Intel · [MIT license](LICENSE)
+<p align="center">
+  Move, snap, and maximize Mac windows across displays with five customizable keyboard shortcuts.
+</p>
 
-## Install from source
+<p align="center">
+  <a href="https://github.com/pistole-labs/window-flick/releases/download/v2.4.0/Window-Flick-2.4.0-Source.zip"><strong>Download Window Flick 2.4.0</strong></a> ·
+  <a href="https://screen-shooter-mac.pistolelabs-8430.chatgpt.site/">Website</a> ·
+  <a href="https://screen-shooter-mac.pistolelabs-8430.chatgpt.site/guides">Guides</a> ·
+  <a href="LICENSE">MIT license</a>
+</p>
 
-The source installer builds the app on your Mac. It requires Apple's Command Line Tools and Python 3. The resulting app is signed locally and has no Apple notarization ticket.
+Window Flick lives in your menu bar. Press **Control + Option + →** to snap your window to the right half of the screen. Press it again to move to the display on the right.
 
-1. Download **Screen-Shooter-2.3.1-Source.zip** from the release and unzip it in Downloads. Keep the new folder separate from any older copy.
-2. If Screen Shooter is running, quit it from the menu bar.
-3. Review the installer and build scripts. In Terminal, run the following command if the folder is named `Screen-Shooter`.
+## Install on macOS 13 or later
+
+The source installer builds a universal Mac app for Apple silicon and Intel. You'll need Apple's Command Line Tools and Python 3. The resulting app is signed locally and has no Apple notarization ticket.
+
+1. Download [Window-Flick-2.4.0-Source.zip](https://github.com/pistole-labs/window-flick/releases/download/v2.4.0/Window-Flick-2.4.0-Source.zip) and unzip it in Downloads. Keep the new folder separate from any older copy.
+2. Quit Window Flick if it’s running. If you’re upgrading from Screen Shooter, turn off **Open at login** in the old app first if you use it, then quit it.
+3. Review the installer and build scripts. In Terminal, run the following command with the folder named `Window-Flick`.
 
    ```bash
-   bash "$HOME/Downloads/Screen-Shooter/Install Screen Shooter.command"
+   bash "$HOME/Downloads/Window-Flick/Install Window Flick.command"
    ```
 
-   If you cloned the repository or your folder has another name, open Terminal in that folder and run `bash "Install Screen Shooter.command"`. If macOS prompts for Command Line Tools, finish installing them and repeat the command.
-4. The installer opens the app from `~/Applications/Screen Shooter.app`. In **System Settings → Privacy & Security → Accessibility**, allow Screen Shooter to control windows.
-5. Select a Finder window and press **Control + Option + Right Arrow** to snap it to the right half of your display.
+   If you cloned the repository or your folder has another name, open Terminal in that folder and run `bash "Install Window Flick.command"`. If macOS prompts for Command Line Tools, finish installing them and repeat the command.
+4. Open `~/Applications/Window Flick.app` if it hasn't already launched. In **System Settings → Privacy & Security → Accessibility**, allow Window Flick to control windows. macOS may ask again after an upgrade.
+5. Select a Finder window and try the shortcut above. If you want the app to start when you log in, enable **Open at login** in Window Flick’s settings.
+
+Window Flick was previously called Screen Shooter. It keeps the same app identifier to preserve your saved shortcuts.
 
 ## Shortcuts
 
@@ -36,13 +51,13 @@ Use **Settings** in the menu bar to change shortcuts or enable **Open at login**
 
 ## Troubleshooting and privacy
 
-Try a resizable window outside full-screen mode. Some apps have a minimum width that limits how far they can shrink. If shortcuts stop working after an update, check the Accessibility entry for the installed copy. The installer backs up a previous Screen Shooter installation in your personal Applications folder.
+Try a resizable window outside full-screen mode. Some apps have a minimum width that limits how far they can shrink. If shortcuts stop working after an update, check the Accessibility entry for the installed copy. The installer keeps a backup of the previous app in your personal Applications folder.
 
-Screen Shooter uses Accessibility to read window positions and sizes and to move and resize windows. The app does not take screenshots or send analytics. **Copy details** includes the app name, macOS version, and display and window coordinates. Review those details before sharing them.
+Window Flick uses Accessibility to read window positions and sizes and to move and resize windows. The app does not take screenshots or send analytics. **Copy details** includes the app name, macOS version, and display and window coordinates. Review those details before sharing them.
 
 ## Build and test
 
-From the project folder, run `bash build.sh` to run the Swift checks, compile both architectures, and verify the app signature and Hardened Runtime. The output is `build/Screen Shooter.app`. This command leaves your installed copy alone.
+From the project folder, run `bash build.sh` to run the Swift checks, compile both architectures, and verify the app signature and Hardened Runtime. The output is `build/Window Flick.app`. This command leaves your installed copy alone.
 
 Run `python3 Tests/test_installer.py` for isolated installer simulations. These use simulated system tools and temporary app folders. Live shortcuts and display behavior require a Mac with Accessibility access.
 

@@ -1,8 +1,8 @@
-# Screen Shooter security
+# Window Flick security
 
 ## Current local build
 
-Version 2.3.1 enables Hardened Runtime, with no exceptions for code injection,
+Version 2.4.0 retains Hardened Runtime, with no exceptions for code injection,
 unsigned executable memory, JIT, debugging, or library validation. Every binary
 architecture is checked before a build succeeds. The local development build is
 ad-hoc signed; it has no Apple-verified publisher identity or notarization ticket.
@@ -12,7 +12,7 @@ The app still needs Accessibility permission to move windows. macOS grants that
 permission broadly; these changes cannot reduce it to moving windows only.
 Hardened Runtime is not App Sandbox and does not block network access. The app's
 source has no networking, remote-control service, screen capture, or updater.
-No new privacy permissions are requested by this security update.
+The name change requires no new types of permission.
 
 ## Developer ID and notarization prerequisites
 
@@ -28,8 +28,8 @@ interactively. Do not put passwords or API private keys into this repository.
 
 ## Public release
 
-Set `SCREEN_SHOOTER_SIGNING_IDENTITY` to the full Developer ID Application
-certificate name and `SCREEN_SHOOTER_NOTARY_PROFILE` to the saved profile's name.
+Set `WINDOW_FLICK_SIGNING_IDENTITY` to the full Developer ID Application
+certificate name and `WINDOW_FLICK_NOTARY_PROFILE` to the saved profile's name.
 Run `bash release.sh` on the signing Mac with network access. The workflow builds,
 signs with Hardened Runtime and a secure timestamp, verifies both architectures,
 submits to Apple, requires Accepted status, staples and validates the ticket,
@@ -46,10 +46,11 @@ compromised download page could replace both an archive and its checksum.
 
 ## Updating the local installation
 
-Keep the existing bundle ID and install path to preserve settings. Back up the
-old app before replacement. Quit and reopen after an on-disk update. macOS may
-require Accessibility approval again after a signature changes; never disable
-Gatekeeper or other system protections to make a release pass validation.
+Window Flick keeps the previous bundle ID to preserve shortcut settings.
+Quit the running app before updating. The installer builds Window Flick locally
+and backs up the previous installation in the user's Applications folder.
+macOS may require Accessibility approval again after a signature or path change.
+Keep Gatekeeper and other system protections enabled.
 
 Full runtime, shortcut, and login-item testing on a Mac is still required before
 public distribution. Notarization and valid signatures reduce risk; neither is

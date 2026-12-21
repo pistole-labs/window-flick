@@ -1,3 +1,9 @@
+# 2.4.0 — Window Flick
+
+- Rename Screen Shooter to Window Flick and introduce a new app icon.
+- Carry saved shortcuts forward with the existing bundle identifier.
+- Update the source installer to recognize the previous app and back it up during an upgrade.
+
 # 2.3.1 — Hardened Runtime
 
 - Enable Hardened Runtime for every architecture and keep all exception entitlements absent.

@@ -74,7 +74,7 @@ final class PreferencesController: NSWindowController, NSWindowDelegate {
 
     init(settings: ShortcutSettings) {
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 780, height: 740), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-        window.title = "Screen Shooter"
+        window.title = "Window Flick"
         window.titlebarAppearsTransparent = true
         window.contentMinSize = NSSize(width: 720, height: 560)
         window.backgroundColor = .windowBackgroundColor
@@ -118,7 +118,7 @@ final class PreferencesController: NSWindowController, NSWindowDelegate {
     private func card(_ view: NSView, inset: CGFloat = 16) -> NSBox {
         let box = NSBox()
         box.boxType = .custom; box.titlePosition = .noTitle
-        box.borderType = .lineBorder; box.borderWidth = 0.5; box.cornerRadius = 12
+        box.borderWidth = 0.5; box.cornerRadius = 12
         box.fillColor = .controlBackgroundColor; box.borderColor = .separatorColor
         box.contentViewMargins = .zero
         guard let content = box.contentView else { return box }
@@ -161,13 +161,18 @@ final class PreferencesController: NSWindowController, NSWindowDelegate {
             stack.addArrangedSubview(view)
             view.widthAnchor.constraint(equalTo: stack.widthAnchor).isActive = true
         }
-        let heading = text("Screen Shooter", size: 27, bold: true)
-        let subtitle = text("A place for every window.", size: 13)
+        let icon = NSImageView(image: NSApp.applicationIconImage)
+        icon.imageScaling = .scaleProportionallyUpOrDown
+        icon.widthAnchor.constraint(equalToConstant: 58).isActive = true
+        icon.heightAnchor.constraint(equalToConstant: 58).isActive = true
+        icon.setAccessibilityElement(false)
+        let heading = text("Window Flick", size: 27, bold: true)
+        let subtitle = text("Move and resize windows with keyboard shortcuts.", size: 13)
         subtitle.textColor = .secondaryLabelColor
-        let version = text(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "2.3.1", size: 11)
+        let version = text(windowFlickVersion, size: 11)
         version.textColor = .tertiaryLabelColor
         let spacer = NSView(); spacer.setContentHuggingPriority(.defaultLow, for: .horizontal)
-        add(horizontal([vertical([heading, subtitle], spacing: 6), spacer, version]))
+        add(horizontal([icon, vertical([heading, subtitle], spacing: 6), spacer, version]))
 
         permissionIcon = symbol("lock.shield")
         permissionLabel.font = .systemFont(ofSize: 12, weight: .semibold)
@@ -179,7 +184,7 @@ final class PreferencesController: NSWindowController, NSWindowDelegate {
         add(card(horizontal([permissionIcon, permissionText, permissionButton]), inset: 14))
 
         loginCheckbox = NSButton(checkboxWithTitle: "Open at login", target: self, action: #selector(toggleLoginItem(_:)))
-        loginCheckbox.setAccessibilityLabel("Open Screen Shooter at login")
+        loginCheckbox.setAccessibilityLabel("Open Window Flick at login")
         loginDetail.font = .systemFont(ofSize: 11)
         loginDetail.textColor = .secondaryLabelColor
         let loginText = vertical([loginCheckbox, loginDetail], spacing: 5)
@@ -277,7 +282,7 @@ final class PreferencesController: NSWindowController, NSWindowDelegate {
         refreshLoginItem()
         let allowed = AXIsProcessTrusted()
         permissionLabel.stringValue = allowed ? "Ready to move windows" : "Allow window control"
-        permissionDetail.stringValue = allowed ? "Accessibility access is enabled." : "Enable Screen Shooter in Accessibility settings."
+        permissionDetail.stringValue = allowed ? "Accessibility access is enabled." : "Enable Window Flick in Accessibility settings."
         permissionIcon.image = NSImage(systemSymbolName: allowed ? "checkmark.circle.fill" : "lock.shield", accessibilityDescription: nil)
         permissionIcon.contentTintColor = allowed ? .systemGreen : .systemOrange
         permissionButton?.isHidden = allowed
@@ -294,15 +299,15 @@ final class PreferencesController: NSWindowController, NSWindowDelegate {
         let message: String
         switch status {
         case .enabled:
-            message = "Screen Shooter will start quietly in the menu bar when you log in."
+            message = "Window Flick will start quietly in the menu bar when you log in."
         case .requiresApproval:
-            message = "Approval needed. Allow Screen Shooter in Login settings to finish enabling it."
+            message = "Approval needed. Allow Window Flick in Login settings to finish enabling it."
         case .notRegistered:
-            message = "Start Screen Shooter automatically when you log in to your Mac."
+            message = "Start Window Flick automatically when you log in to your Mac."
         case .notFound:
-            message = "Open the installed Screen Shooter app from Applications, then try again."
+            message = "Open the installed Window Flick app from Applications, then try again."
         @unknown default:
-            message = "Check Screen Shooter’s status in System Settings → General → Login Items."
+            message = "Check Window Flick’s status in System Settings → General → Login Items."
         }
         loginDetail.stringValue = errorMessage ?? message
         loginDetail.textColor = errorMessage == nil ? .secondaryLabelColor : .systemRed
