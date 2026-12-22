@@ -10,8 +10,8 @@
 
 <p align="center">
   <a href="https://github.com/pistole-labs/window-flick/releases/download/v2.4.0/Window-Flick-2.4.0-Source.zip"><strong>Download Window Flick 2.4.0</strong></a> ·
-  <a href="https://screen-shooter-mac.pistolelabs-8430.chatgpt.site/">Website</a> ·
-  <a href="https://screen-shooter-mac.pistolelabs-8430.chatgpt.site/guides">Guides</a> ·
+  <a href="https://window-flick.pistolelabs-8430.chatgpt.site/">Website</a> ·
+  <a href="https://window-flick.pistolelabs-8430.chatgpt.site/guides">Guides</a> ·
   <a href="LICENSE">MIT license</a>
 </p>
 
