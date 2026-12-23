@@ -2,7 +2,7 @@
 
 ## Current local build
 
-Version 2.4.0 retains Hardened Runtime, with no exceptions for code injection,
+Version 2.4.1 retains Hardened Runtime, with no exceptions for code injection,
 unsigned executable memory, JIT, debugging, or library validation. Every binary
 architecture is checked before a build succeeds. The local development build is
 ad-hoc signed; it has no Apple-verified publisher identity or notarization ticket.

@@ -1,29 +1,31 @@
 import AppKit
 
-let windowFlickVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "2.4.0"
+let windowFlickVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "2.4.1"
 
-// A window with a rising flick. Use a template so macOS can tint it in any menu bar.
+// Push. Keep the small menu bar mark still and let macOS supply the tint.
 private func menuBarIcon() -> NSImage {
     let icon = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { _ in
-        let path = NSBezierPath()
-        path.lineWidth = 1.65
-        path.lineCapStyle = .round
-        path.lineJoinStyle = .round
-        path.move(to: NSPoint(x: 8, y: 14))
-        path.line(to: NSPoint(x: 3, y: 14))
-        path.curve(to: NSPoint(x: 1, y: 12), controlPoint1: NSPoint(x: 1.9, y: 14), controlPoint2: NSPoint(x: 1, y: 13.1))
-        path.line(to: NSPoint(x: 1, y: 4))
-        path.curve(to: NSPoint(x: 3, y: 2), controlPoint1: NSPoint(x: 1, y: 2.9), controlPoint2: NSPoint(x: 1.9, y: 2))
-        path.line(to: NSPoint(x: 13, y: 2))
-        path.curve(to: NSPoint(x: 15, y: 4), controlPoint1: NSPoint(x: 14.1, y: 2), controlPoint2: NSPoint(x: 15, y: 2.9))
-        path.line(to: NSPoint(x: 15, y: 7))
-        path.move(to: NSPoint(x: 5, y: 6))
-        path.curve(to: NSPoint(x: 16.5, y: 16), controlPoint1: NSPoint(x: 10, y: 7), controlPoint2: NSPoint(x: 13, y: 10))
-        path.move(to: NSPoint(x: 11.5, y: 15))
-        path.line(to: NSPoint(x: 16.5, y: 16))
-        path.line(to: NSPoint(x: 16.5, y: 11))
         NSColor.black.setStroke()
-        path.stroke()
+        NSColor.black.setFill()
+        let frame = NSBezierPath(roundedRect: NSRect(x: 7, y: 4.35, width: 10.4, height: 9.3),
+                                 xRadius: 1.55, yRadius: 1.55)
+        frame.lineWidth = 1.15
+        frame.stroke()
+
+        for x: CGFloat in [9.1, 11.2, 13.3] {
+            NSBezierPath(ovalIn: NSRect(x: x - 0.7, y: 10.75, width: 1.4, height: 1.4)).fill()
+        }
+
+        let arrow = NSBezierPath()
+        arrow.lineWidth = 1.2
+        arrow.lineCapStyle = .round
+        arrow.lineJoinStyle = .round
+        arrow.move(to: NSPoint(x: 0.75, y: 9))
+        arrow.line(to: NSPoint(x: 4.95, y: 9))
+        arrow.move(to: NSPoint(x: 2.85, y: 11.1))
+        arrow.line(to: NSPoint(x: 4.95, y: 9))
+        arrow.line(to: NSPoint(x: 2.85, y: 6.9))
+        arrow.stroke()
         return true
     }
     icon.isTemplate = true

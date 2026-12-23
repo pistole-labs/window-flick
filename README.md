@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/pistole-labs/window-flick/releases/download/v2.4.0/Window-Flick-2.4.0-Source.zip"><strong>Download Window Flick 2.4.0</strong></a> ·
+  <a href="https://github.com/pistole-labs/window-flick/releases/download/v2.4.1/Window-Flick-2.4.1-Source.zip"><strong>Download Window Flick 2.4.1</strong></a> ·
   <a href="https://window-flick.pistolelabs-8430.chatgpt.site/">Website</a> ·
   <a href="https://window-flick.pistolelabs-8430.chatgpt.site/guides">Guides</a> ·
   <a href="LICENSE">MIT license</a>
@@ -21,7 +21,7 @@ Window Flick lives in your menu bar. Press **Control + Option + →** to snap yo
 
 The source installer builds a universal Mac app for Apple silicon and Intel. You'll need Apple's Command Line Tools and Python 3. The resulting app is signed locally and has no Apple notarization ticket.
 
-1. Download [Window-Flick-2.4.0-Source.zip](https://github.com/pistole-labs/window-flick/releases/download/v2.4.0/Window-Flick-2.4.0-Source.zip) and unzip it in Downloads. Keep the new folder separate from any older copy.
+1. Download [Window-Flick-2.4.1-Source.zip](https://github.com/pistole-labs/window-flick/releases/download/v2.4.1/Window-Flick-2.4.1-Source.zip) and unzip it in Downloads. Keep the new folder separate from any older copy.
 2. Quit Window Flick if it’s running. If you’re upgrading from Screen Shooter, turn off **Open at login** in the old app first if you use it, then quit it.
 3. Review the installer and build scripts. In Terminal, run the following command with the folder named `Window-Flick`.
 

@@ -1,3 +1,9 @@
+# 2.4.1 — New app icon
+
+- The new Window Flick icon shows an arrow pushing a Mac window into place.
+- The app, Settings, and menu bar now share that design. The menu bar adapts to light and dark backgrounds.
+- Keyboard shortcuts, saved preferences, and permissions are unchanged.
+
 # 2.4.0 — Window Flick
 
 - Rename Screen Shooter to Window Flick and introduce a new app icon.
