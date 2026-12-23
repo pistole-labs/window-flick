@@ -41,7 +41,13 @@ def verify(app, require_developer_id=False, require_notarized=False):
         # This app needs no entitlements. Reject every exception, including future
         # additions, unless it has first been reviewed and this policy changed.
         if out.strip():
+            # Recent codesign versions show a human-readable dictionary by default.
+            if out.lstrip().startswith("[Dict]"):
+                out, _ = run('/usr/bin/codesign', '-d', '--arch', architecture,
+                             '--entitlements', '-', '--xml', str(app))
             entitlements = plistlib.loads(out.encode())
+            if not isinstance(entitlements, dict):
+                raise RuntimeError(f'{architecture}: Malformed entitlements')
             if entitlements:
                 raise RuntimeError(f'{architecture}: Unexpected entitlements: {sorted(entitlements)}')
         print(f'{architecture}: signature valid; Hardened Runtime on; no exception entitlements')

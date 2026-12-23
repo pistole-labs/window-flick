@@ -1,5 +1,11 @@
 # Window Flick security
 
+## Downloading the Mac app
+
+[Download the macOS app from the Window Flick 2.4.1 release](https://github.com/pistole-labs/window-flick/releases/download/v2.4.1/Window-Flick-2.4.1-Notarized-Mac.zip). The expected publisher is **Pistole Labs LLC**. The app inside this ZIP is signed with Developer ID and notarized by Apple. Open the ZIP, drag Window Flick into Applications, then launch it from there. Keep macOS security protections enabled.
+
+The separate source installer builds an app locally. Its signing details differ from those of the prebuilt app.
+
 ## Current local build
 
 Version 2.4.1 retains Hardened Runtime, with no exceptions for code injection,
@@ -28,7 +34,9 @@ interactively. Do not put passwords or API private keys into this repository.
 
 ## Public release
 
-Set `WINDOW_FLICK_SIGNING_IDENTITY` to the full Developer ID Application
+For 2.4.1 we used Xcode’s Developer ID distribution and Apple’s notary service. Verify a freshly extracted download with `python3 scripts/verify-security.py "/path/to/Window Flick.app" --require-developer-id --require-notarized`. Compare the signing team and the executable for each architecture to the signed submission before publishing.
+
+For the alternative workflow with a local certificate, set `WINDOW_FLICK_SIGNING_IDENTITY` to the full Developer ID Application
 certificate name and `WINDOW_FLICK_NOTARY_PROFILE` to the saved profile's name.
 Run `bash release.sh` on the signing Mac with network access. The workflow builds,
 signs with Hardened Runtime and a secure timestamp, verifies both architectures,
@@ -47,8 +55,7 @@ compromised download page could replace both an archive and its checksum.
 ## Updating the local installation
 
 Window Flick keeps the previous bundle ID to preserve shortcut settings.
-Quit the running app before updating. The installer builds Window Flick locally
-and backs up the previous installation in the user's Applications folder.
+Quit the running app before updating. The source installer backs up the previous installation in the user's Applications folder. When installing the prebuilt app, keep your own backup if you need one.
 macOS may require Accessibility approval again after a signature or path change.
 Keep Gatekeeper and other system protections enabled.
 

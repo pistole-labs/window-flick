@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/pistole-labs/window-flick/releases/download/v2.4.1/Window-Flick-2.4.1-Source.zip"><strong>Download Window Flick 2.4.1</strong></a> ·
+  <a href="https://github.com/pistole-labs/window-flick/releases/download/v2.4.1/Window-Flick-2.4.1-Notarized-Mac.zip"><strong>Download Window Flick 2.4.1</strong></a> ·
   <a href="https://window-flick.pistolelabs-8430.chatgpt.site/">Website</a> ·
   <a href="https://window-flick.pistolelabs-8430.chatgpt.site/guides">Guides</a> ·
   <a href="LICENSE">MIT license</a>
@@ -19,21 +19,13 @@ Window Flick lives in your menu bar. Press **Control + Option + →** to snap yo
 
 ## Install on macOS 13 or later
 
-The source installer builds a universal Mac app for Apple silicon and Intel. You'll need Apple's Command Line Tools and Python 3. The resulting app is signed locally and has no Apple notarization ticket.
+1. [Download Window Flick for Mac](https://github.com/pistole-labs/window-flick/releases/download/v2.4.1/Window-Flick-2.4.1-Notarized-Mac.zip). Open the ZIP if your browser hasn’t expanded it.
+2. Quit any running copy. Drag **Window Flick** into **Applications**, open it there and look for the window icon in your menu bar.
+3. Enable **Window Flick** in **System Settings → Privacy & Security → Accessibility**. Select a Finder window and press **Control + Option + →**.
 
-1. Download [Window-Flick-2.4.1-Source.zip](https://github.com/pistole-labs/window-flick/releases/download/v2.4.1/Window-Flick-2.4.1-Source.zip) and unzip it in Downloads. Keep the new folder separate from any older copy.
-2. Quit Window Flick if it’s running. If you’re upgrading from Screen Shooter, turn off **Open at login** in the old app first if you use it, then quit it.
-3. Review the installer and build scripts. In Terminal, run the following command with the folder named `Window-Flick`.
+This ZIP contains the universal Mac app for Apple silicon and Intel, signed with Developer ID and notarized by Apple. macOS may ask for Accessibility access again after an update.
 
-   ```bash
-   bash "$HOME/Downloads/Window-Flick/Install Window Flick.command"
-   ```
-
-   If you cloned the repository or your folder has another name, open Terminal in that folder and run `bash "Install Window Flick.command"`. If macOS prompts for Command Line Tools, finish installing them and repeat the command.
-4. Open `~/Applications/Window Flick.app` if it hasn't already launched. In **System Settings → Privacy & Security → Accessibility**, allow Window Flick to control windows. macOS may ask again after an upgrade.
-5. Select a Finder window and try the shortcut above. If you want the app to start when you log in, enable **Open at login** in Window Flick’s settings.
-
-Window Flick was previously called Screen Shooter. It keeps the same app identifier to preserve your saved shortcuts.
+**Upgrading from Screen Shooter?** Turn off **Open at login** in the old app and quit it first. Window Flick keeps your shortcuts. Re-enable **Open at login** in Window Flick if you use it.
 
 ## Shortcuts
 
@@ -51,11 +43,13 @@ Use **Settings** in the menu bar to change shortcuts or enable **Open at login**
 
 ## Troubleshooting and privacy
 
-Try a resizable window outside full-screen mode. Some apps have a minimum width that limits how far they can shrink. If shortcuts stop working after an update, check the Accessibility entry for the installed copy. The installer keeps a backup of the previous app in your personal Applications folder.
+Try a resizable window outside full-screen mode. Some apps have a minimum width that limits how far they can shrink. If shortcuts stop working after an update, check the Accessibility entry for the installed copy.
 
 Window Flick uses Accessibility to read window positions and sizes and to move and resize windows. The app does not take screenshots or send analytics. **Copy details** includes the app name, macOS version, and display and window coordinates. Review those details before sharing them.
 
 ## Build and test
+
+Developers can also [download the source installer](https://github.com/pistole-labs/window-flick/releases/download/v2.4.1/Window-Flick-2.4.1-Source.zip). Building locally requires Apple’s Command Line Tools and Python 3. Review the scripts, then run `bash "Install Window Flick.command"` inside the extracted folder to build and install the app in your personal Applications folder.
 
 From the project folder, run `bash build.sh` to run the Swift checks, compile both architectures, and verify the app signature and Hardened Runtime. The output is `build/Window Flick.app`. This command leaves your installed copy alone.
 
